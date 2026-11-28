@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.3 – 2026-11-28
+
+- Nutzt `BlockData::TEXT_EXCLUDED` (die Suche liegt jetzt in fluid_plus).
+
 ## 1.0.0-beta.2 – 2026-11-28
 
 - Verlangt fluid_plus: Die Kits mit den Elementen der Demo liegen seit fluid 1.0.0-beta.26 dort.

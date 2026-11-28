@@ -10,7 +10,7 @@ use Klxm\Fluid\Kit;
 use Klxm\Fluid\LayoutBlock;
 use Klxm\Routes\Router;
 use Klxm\Routes\Routes;
-use Klxm\Fluid\Search\Search;
+use Klxm\Fluid\BlockData;
 use Klxm\Fluid\Settings;
 use Redaxo\Core\Content\Article;
 use Redaxo\Core\Content\ArticleCache;
@@ -436,7 +436,7 @@ final class Demo
     /**
      * Ausgangsstand der Demo (nur innerhalb der Transaktion): Live-Fassung, wie Besucher sie sehen.
      * Offline-Blöcke und Spalten von Offline-Layouts entfernen, interne Felder leeren (Empfänger, Bestätigungstexte,
-     * Platzhalter … – Search::NO_FIELDS und Felder mit 'search' => false).
+     * Platzhalter … – BlockData::TEXT_EXCLUDED und Felder mit 'search' => false).
      */
     private static function prepare(Article $article): void
     {
@@ -485,7 +485,7 @@ final class Demo
                 }
                 continue;
             }
-            if (false === ($f['search'] ?? true) || in_array($name, Search::NO_FIELDS, true)) {
+            if (false === ($f['search'] ?? true) || in_array($name, BlockData::TEXT_EXCLUDED, true)) {
                 $data[$name] = is_array($data[$name]) ? [] : '';
             }
         }
