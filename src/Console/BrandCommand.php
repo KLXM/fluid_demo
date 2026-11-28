@@ -30,7 +30,8 @@ final class BrandCommand extends AbstractCommand
 
     public const string WORDMARK_DARK = 'fluid-wordmark-dark.svg';
 
-    public function __invoke(SymfonyStyle $io, #[Option(description: 'Keep the current design values (only favicon and word mark)')] bool $keepDesign = false): int
+    public function __invoke(SymfonyStyle $io, #[Option(description: 'Keep the current design values (only favicon and word mark)')] bool $keepDesign = false,
+        #[Option(description: 'Take only the secondary colour of „Oranje“ (light and dark), keep all other design values')] bool $secondary = false): int
     {
         if (null === Kit::get('native')) {
             $io->error('Kit NativeCSS missing (fluid_plus).');
@@ -54,9 +55,17 @@ final class BrandCommand extends AbstractCommand
         $site = (array) $addon->getConfig(Settings::CONFIG, []);
         $addon->setConfig(Settings::CONFIG, ['kit' => 'native', 'favicon' => self::ICON, 'logo' => self::WORDMARK, 'logo_dark' => self::WORDMARK_DARK, 'short_name' => 'fluid'] + $site);
         Kit::reset();
+        $native = Kit::get('native');
+        $preset = (array) ($native->design()->def()['presets']['oranje']['values'] ?? []);
+        if ($secondary) {
+            $keys = ['secondary', 'on_secondary', 'secondary@dark', 'on_secondary@dark'];
+            $native->design()->save(array_intersect_key($preset, array_flip($keys)) + $native->design()->values());
+            $io->success('Secondary colour of „Oranje“ taken over: ' . ($preset['secondary'] ?? '?') . ' / ' . ($preset['secondary@dark'] ?? '?') . '.');
+
+            return self::SUCCESS;
+        }
         if (!$keepDesign) {
-            $native = Kit::get('native');
-            $native->design()->save((array) ($native->design()->def()['presets']['oranje']['values'] ?? []));
+            $native->design()->save($preset);
         }
         $io->success('Kit NativeCSS' . ($keepDesign ? '' : ' with „Oranje“') . ', word mark „fluid“ as logo, favicon ' . self::ICON . '.');
 
