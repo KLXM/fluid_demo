@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>frame</title>
+<style>
+  html, body { margin: 0; }
+  body { width: 1600px; height: 900px; display: grid; place-items: center; overflow: hidden;
+    background: radial-gradient(900px 600px at 15% 10%, #FFEDD5 0%, transparent 60%), radial-gradient(900px 700px at 90% 95%, #FED7AA 0%, transparent 65%), linear-gradient(135deg, #FFF7ED, #FDE7D3);
+    font: 500 15px/1 Inter, system-ui, sans-serif; }
+  .win { width: 1376px; border-radius: 14px; overflow: hidden; background: #fff;
+    box-shadow: 0 2px 6px rgb(28 20 16 / .08), 0 30px 80px -10px rgb(154 52 18 / .28); }
+  .bar { display: flex; align-items: center; gap: 14px; height: 44px; padding: 0 16px; background: #F7F1EA; border-bottom: 1px solid #EADFD3; }
+  .dots { display: flex; gap: 8px; } .dots i { width: 12px; height: 12px; border-radius: 50%; background: #E7D9CB; display: block; }
+  .url { flex: 1; max-width: 560px; margin: 0 auto; height: 28px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    border-radius: 8px; background: #fff; color: #6B625B; border: 1px solid #EADFD3; }
+  .url b { color: #1F1A17; font-weight: 600; }
+  img { display: block; width: 1376px; height: auto; }
+</style></head>
+<body><div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="u"></span><span style="width:52px"></span></div><img id="i" alt=""></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('i').src = q.get('img');
+  const [host, ...rest] = (q.get('url') || 'fluid.klxm.de').split('/');
+  document.getElementById('u').innerHTML = '🔒 <b>' + host + '</b>' + (rest.length ? '/' + rest.join('/') : '');
+</script></body></html>

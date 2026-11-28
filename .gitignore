@@ -1,2 +1,4 @@
 .DS_Store
 /vendor/
+tools/video/out/
+tools/video/.work/
