@@ -296,8 +296,10 @@ fs.writeFileSync(path.join(WORK, 'frames.txt'), list);
 
 const mp4 = path.join(OUT, NAME + '.mp4');
 execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(WORK, 'frames.txt'),
-  '-vf', 'scale=1920:1080:flags=lanczos,format=yuv420p', '-r', '30', '-fps_mode', 'cfr',
-  '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-movflags', '+faststart', '-an', mp4], { stdio: 'inherit' });
+  // frames are JPEGs (full range): convert to limited range yuv420p, H.264 High 4.1 – plays everywhere
+  '-vf', 'scale=1920:1080:flags=lanczos:in_range=full:out_range=tv,format=yuv420p', '-r', '30', '-fps_mode', 'cfr',
+  '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
+  '-movflags', '+faststart', '-an', mp4], { stdio: 'inherit' });
 execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-ss', '1.6', '-i', mp4, '-frames:v', '1', '-q:v', '3', path.join(OUT, NAME + '.jpg')]);
 
 const ts = (x) => { const ms = Math.max(0, Math.round(x * 1000)); return `${String(Math.floor(ms / 3600000)).padStart(2, '0')}:${String(Math.floor(ms / 60000) % 60).padStart(2, '0')}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}.${String(ms % 1000).padStart(3, '0')}`; };
