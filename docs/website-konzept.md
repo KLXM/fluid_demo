@@ -92,8 +92,7 @@ Englisch.
 
 Voraussetzung ist der Wechsel von fluid.klxm.de auf NativeCSS. Er geht damit in einem Zug.
 
-## Offen
+## Entschieden
 
-- Logo und Wortmarke: „**fluid**“ in Lato fett mit Punkt in Aubergine, dazu „fluid **plus**“? Oder gibt es ein
-  Logo von KLXM, das wir nehmen sollen?
-- Bilder: Screenshots der Oberfläche und eigene Fotos wie bei klxm.de, oder eher Illustrationen?
+- **Kein KLXM-Logo.** Wortmarken „fluid“ und „fluid plus“ (Lato), dazu ein eigenes Favicon für fluid (28.11.).
+- Bildsprache: noch offen.
