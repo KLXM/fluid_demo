@@ -26,12 +26,13 @@ script = TTFont(sys.argv[1])
 inter = instancer.instantiateVariableFont(TTFont(sys.argv[2]), {'wght': 800})
 out = sys.argv[3]
 SKEW = float(os.environ.get('SKEW', '12'))   # slant of the drop in degrees, like the script
-GAP = float(os.environ.get('GAP', '5'))      # space between drop and „f“
+GAP = float(os.environ.get('GAP', '11'))     # space between drop and „f“
+SIZE = float(os.environ.get('SIZE', '1.3'))  # drop height relative to the „f“ above the baseline
 H = 64; base = 48
 # measure the „f“: the drop is exactly as tall as the „f“ above the baseline
 run(script, 'f', 58, 0, base)
 f_top = B[0][1]; B.clear()
-h = base - f_top
+h = (base - f_top) * SIZE
 k = h / 58                 # drop path in fluid-icon.svg: y 3.5 … 61.5, x 11 … 53
 dw = 42 * k
 d1, x1 = run(script, 'fluid', 58, dw + GAP, base)
@@ -49,7 +50,7 @@ t = math.tan(math.radians(SKEW))
 # drop: bottom on the baseline, top at the top of the „f“, slanted around its bottom like the script
 drop = (f'<g transform="translate({dw / 2:.2f} {base:.2f}) skewX({-SKEW:.1f}) translate({-dw / 2:.2f} {-base:.2f}) '
         f'translate({-11 * k:.2f} {base - 61.5 * k:.2f}) scale({k:.4f})">{inner}</g>')
-B.append((min(0, t * h * -0.0), f_top - 1, dw + t * h, base + 1))
+B.append((0, base - h - 1, dw + t * h, base + 1))
 themes = {'': style,
     '-light': '<style>.f{fill:#C2410C}.p{fill:#1F1A17}</style>',
     '-dark': '<style>.f{fill:#FB923C}.p{fill:#F7F2EC}</style>'}

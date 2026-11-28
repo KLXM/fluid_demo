@@ -17,10 +17,10 @@ use Symfony\Component\HttpFoundation\File\File;
 use function dirname;
 
 /**
- * Look of fluid.klxm.de: kit NativeCSS with preset „Sand“, word mark „fluid“ in script (like „Native“ in the NativeCSS logo) as
+ * Look of fluid.klxm.de: kit NativeCSS with preset „Oranje“, word mark „fluid“ in script (like „Native“ in the NativeCSS logo) as
  * logo, the drop icon as favicon. Keeps everything else (content, other settings).
  */
-#[AsCommand(name: 'fluid-demo:brand', description: 'Look of fluid.klxm.de: NativeCSS with preset „Sand“, word mark „fluid“ and favicon')]
+#[AsCommand(name: 'fluid-demo:brand', description: 'Look of fluid.klxm.de: NativeCSS with preset „Oranje“, word mark „fluid“ and favicon')]
 final class BrandCommand extends AbstractCommand
 {
     public const string ICON = 'fluid-icon.svg';
@@ -56,9 +56,9 @@ final class BrandCommand extends AbstractCommand
         Kit::reset();
         if (!$keepDesign) {
             $native = Kit::get('native');
-            $native->design()->save((array) ($native->design()->def()['presets']['sand']['values'] ?? []));
+            $native->design()->save((array) ($native->design()->def()['presets']['oranje']['values'] ?? []));
         }
-        $io->success('Kit NativeCSS' . ($keepDesign ? '' : ' with „Sand“') . ', word mark „fluid“ as logo, favicon ' . self::ICON . '.');
+        $io->success('Kit NativeCSS' . ($keepDesign ? '' : ' with „Oranje“') . ', word mark „fluid“ as logo, favicon ' . self::ICON . '.');
 
         return self::SUCCESS;
     }

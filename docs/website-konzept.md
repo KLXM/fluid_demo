@@ -33,7 +33,7 @@ Aus den Stylesheets von klxm.de und studio.klxm.de übernommen:
 - **Hell und dunkel** mit Umschalter, Bewegung abschaltbar (`prefers-reduced-motion`, Knopf „Animation anhalten“).
 
 **Umsetzung (entschieden 28.11.):** kein eigenes Kit. Das **Kit NativeCSS wird erweitert**, damit alle etwas davon
-haben. Der Auftritt kommt aus der Design-Vorlage **„Sand“** (KLXM-ähnlich, nicht 1:1) mit einer **fließenden Note**:
+haben. Der Auftritt kommt aus der Design-Vorlage **„Oranje“** (KLXM-ähnlich, nicht 1:1) mit einer **fließenden Note**:
 Abschnitts-Hintergrund „Fließend“ (treibende Farbfelder), Wellen-Übergänge. Lato und IBM Plex Mono liegen
 selbst gehostet in fluid.
 
@@ -96,11 +96,11 @@ Voraussetzung ist der Wechsel von fluid.klxm.de auf NativeCSS. Er geht damit in 
 
 ## Entschieden
 
-- **Farben (28.11., Thomas: „Das lila gefällt mir nicht … Orange und weiß“):** Vorlage „Sand“ = Weiß, warmer Sand
+- **Farben (28.11., Thomas: „Das lila gefällt mir nicht … Orange und weiß“):** Vorlage „Oranje“ (zuerst „Sand“) = Weiß, warmer Sand
   (#F7F1EA), Orange #C2410C (dunkel #FB923C), Nachtblau als Zweitfarbe; Tropfen-Icon mit Orange-Verlauf. Die
   Farbtabelle oben (Aubergine) gilt nicht mehr.
 - **NativeCSS-Erweiterungen (fluid_plus, 28.11.):** Karten „Gestapelt“ und „Querlauf“, Zitat „Aufdecken“, Hintergrund
-  „Fließend“, Vorlage „Sand“. Laufband, Hochzählen, Zeitleiste, Scrollytelling und Morphing gab es schon.
+  „Fließend“, Vorlage „Oranje“. Laufband, Hochzählen, Zeitleiste, Scrollytelling und Morphing gab es schon.
 - **News-Beitrag über NativeCSS** (Wunsch 28.11.): was es ist, warum fluid es nutzt, welche Komponenten.
 - **Neues Video** nach dem Neuauftritt (der Trailer vom 14.10. zeigt altes Design und alten Editor).
 
