@@ -25,7 +25,7 @@ script = TTFont(sys.argv[1])
 inter = instancer.instantiateVariableFont(TTFont(sys.argv[2]), {'wght': 800})
 out = sys.argv[3]
 H = 64; base = 48
-DROP = 40  # drop icon height, left of the script
+DROP = 52  # drop icon height, left of the script
 d1, x1 = run(script, 'fluid', 58, DROP * 0.72 + 6, base)
 d2, x2 = run(inter, 'plus', 40, x1 + 8, base)
 style = '<style>.f{fill:#C2410C}.p{fill:#1F1A17}@media (prefers-color-scheme:dark){.f{fill:#FB923C}.p{fill:#F7F2EC}}</style>'
