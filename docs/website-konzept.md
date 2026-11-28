@@ -96,6 +96,9 @@ Voraussetzung ist der Wechsel von fluid.klxm.de auf NativeCSS. Er geht damit in 
 
 ## Entschieden
 
+- **Farben (28.11., Thomas: „Das lila gefällt mir nicht … Orange und weiß“):** Vorlage „Sand“ = Weiß, warmer Sand
+  (#F7F1EA), Orange #C2410C (dunkel #FB923C), Nachtblau als Zweitfarbe; Tropfen-Icon mit Orange-Verlauf. Die
+  Farbtabelle oben (Aubergine) gilt nicht mehr.
 - **NativeCSS-Erweiterungen (fluid_plus, 28.11.):** Karten „Gestapelt“ und „Querlauf“, Zitat „Aufdecken“, Hintergrund
   „Fließend“, Vorlage „Sand“. Laufband, Hochzählen, Zeitleiste, Scrollytelling und Morphing gab es schon.
 - **News-Beitrag über NativeCSS** (Wunsch 28.11.): was es ist, warum fluid es nutzt, welche Komponenten.

@@ -6,6 +6,7 @@ use Klxm\Fluid\FluidAddon;
 use Klxm\Fluid\Kit;
 use Klxm\Fluid\Settings;
 use Redaxo\Core\Console\AbstractCommand;
+use Redaxo\Core\Filesystem\Path;
 use Redaxo\Core\MediaPool\Media;
 use Redaxo\Core\MediaPool\MediaHandler;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -31,10 +32,13 @@ final class BrandCommand extends AbstractCommand
 
             return self::FAILURE;
         }
-        // icon into the media pool (once; an existing file of the same name stays)
-        if (null === Media::get(self::ICON)) {
+        // icon into the media pool; an existing one gets the current file of this package
+        $source = dirname(__DIR__, 2) . '/assets/brand/' . self::ICON;
+        if (null !== Media::get(self::ICON)) {
+            copy($source, Path::media(self::ICON));
+        } else {
             $tmp = sys_get_temp_dir() . '/' . self::ICON;
-            copy(dirname(__DIR__, 2) . '/assets/brand/' . self::ICON, $tmp);
+            copy($source, $tmp);
             MediaHandler::add(['category_id' => null, 'title' => 'fluid', 'file' => new File($tmp)], subindexing: false);
             @unlink($tmp);
             $io->note('Icon added to the media pool.');
