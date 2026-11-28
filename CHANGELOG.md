@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.2 – 2026-11-28
+
+- Verlangt fluid_plus: Die Kits mit den Elementen der Demo liegen seit fluid 1.0.0-beta.26 dort.
+
 ## Unveröffentlicht
 
 - Besucher probieren die **Seiteneinstellungen** aus: Adresse (auch eigene Adresse und Ebene ausblenden), SEO-Angaben
