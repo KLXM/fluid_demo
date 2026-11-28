@@ -20,25 +20,36 @@ def run(font, text, size, x0, base):
         x += font['hmtx'][g][0] * s
     return ' '.join(paths), x
 
+import os
 B = []
 script = TTFont(sys.argv[1])
 inter = instancer.instantiateVariableFont(TTFont(sys.argv[2]), {'wght': 800})
 out = sys.argv[3]
+SKEW = float(os.environ.get('SKEW', '12'))   # slant of the drop in degrees, like the script
+GAP = float(os.environ.get('GAP', '5'))      # space between drop and „f“
 H = 64; base = 48
-DROP = 52  # drop icon height, left of the script
-d1, x1 = run(script, 'fluid', 58, DROP * 0.72 + 6, base)
+# measure the „f“: the drop is exactly as tall as the „f“ above the baseline
+run(script, 'f', 58, 0, base)
+f_top = B[0][1]; B.clear()
+h = base - f_top
+k = h / 58                 # drop path in fluid-icon.svg: y 3.5 … 61.5, x 11 … 53
+dw = 42 * k
+d1, x1 = run(script, 'fluid', 58, dw + GAP, base)
 d2, x2 = run(inter, 'plus', 40, x1 + 8, base)
 style = '<style>.f{fill:#C2410C}.p{fill:#1F1A17}@media (prefers-color-scheme:dark){.f{fill:#FB923C}.p{fill:#F7F2EC}}</style>'
 def svg(bounds, body, label):
     x0 = min(b[0] for b in bounds) - 2; y0 = min(b[1] for b in bounds) - 2; x1_ = max(b[2] for b in bounds) + 2; y1_ = max(b[3] for b in bounds) + 2
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.1f} {y0:.1f} {x1_ - x0:.1f} {y1_ - y0:.1f}" role="img" aria-label="{label}"><title>{label}</title>{style}{body}</svg>\n'
 n1 = 5  # glyphs of 'fluid'
-import re, os
+import re
 icon = open(os.path.join(out, 'fluid-icon.svg')).read()
 inner = re.search(r'<svg[^>]*>(.*)</svg>', icon, re.S).group(1).replace('id="f"', 'id="fd"').replace('url(#f)', 'url(#fd)')
-k = DROP / 64
-drop = f'<g transform="translate({-k * 9:.2f} {base - DROP + 2:.2f}) scale({k:.4f})">{inner}</g>'
-B.append((-k * 9 + k * 11, base - DROP + 2, -k * 9 + k * 53, base + 2))
+import math
+t = math.tan(math.radians(SKEW))
+# drop: bottom on the baseline, top at the top of the „f“, slanted around its bottom like the script
+drop = (f'<g transform="translate({dw / 2:.2f} {base:.2f}) skewX({-SKEW:.1f}) translate({-dw / 2:.2f} {-base:.2f}) '
+        f'translate({-11 * k:.2f} {base - 61.5 * k:.2f}) scale({k:.4f})">{inner}</g>')
+B.append((min(0, t * h * -0.0), f_top - 1, dw + t * h, base + 1))
 themes = {'': style,
     '-light': '<style>.f{fill:#C2410C}.p{fill:#1F1A17}</style>',
     '-dark': '<style>.f{fill:#FB923C}.p{fill:#F7F2EC}</style>'}

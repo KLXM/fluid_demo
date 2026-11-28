@@ -1,6 +1,6 @@
 # fluid – Wortmarke und Icon
 
-Wie bei NativeCSS: der Tropfen, „fluid“ in Schreibschrift (Dancing Script), bei „fluid plus“ dazu „plus“ fett (Inter 800). Alle
+Wie bei NativeCSS: der Tropfen (so hoch wie das „f“, 12° geneigt wie die Schrift), „fluid“ in Schreibschrift (Dancing Script), bei „fluid plus“ dazu „plus“ fett (Inter 800). Alle
 Buchstaben sind Pfade – keine Webschrift nötig.
 
 | Datei | Verwendung |
