@@ -51,10 +51,22 @@ t = math.tan(math.radians(SKEW))
 drop = (f'<g transform="translate({dw / 2:.2f} {base:.2f}) skewX({-SKEW:.1f}) translate({-dw / 2:.2f} {-base:.2f}) '
         f'translate({-11 * k:.2f} {base - 61.5 * k:.2f}) scale({k:.4f})">{inner}</g>')
 B.append((0, base - h - 1, dw + t * h, base + 1))
-themes = {'': style,
-    '-light': '<style>.f{fill:#C2410C}.p{fill:#1F1A17}</style>',
-    '-dark': '<style>.f{fill:#FB923C}.p{fill:#F7F2EC}</style>'}
-for suffix, st in themes.items():
-    style = st
-    open(out + f'/fluid-wordmark{suffix}.svg', 'w').write(svg(B[:n1] + B[-1:], drop + f'<path class="f" d="{d1}"/>', 'fluid'))
-    open(out + f'/fluid-plus-wordmark{suffix}.svg', 'w').write(svg(B, drop + f'<path class="f" d="{d1}"/><path class="p" d="{d2}"/>', 'fluid plus'))
+# fluid: orange; fluid plus: blue (the blue of NativeCSS) – same shape, one family
+ORANGE = ('#C2410C', '#FB923C', ('#FDBA74', '#F97316', '#C2410C'))
+BLUE = ('#1D5FD0', '#7CB0FF', ('#9CC4FF', '#3B82F6', '#1D4ED8'))
+INK = ('#1F1A17', '#F7F2EC')
+def colored(inner, stops):
+    for a, b in zip(('#FDBA74', '#F97316', '#C2410C'), stops):
+        inner = inner.replace(a, b)
+    return inner
+for name, color, body in (('fluid', ORANGE, lambda dr: dr + f'<path class="f" d="{d1}"/>'), ('fluid-plus', BLUE, lambda dr: dr + f'<path class="f" d="{d1}"/><path class="p" d="{d2}"/>')):
+    dr = colored(drop, color[2]).replace('id="fd"', f'id="fd-{name}"').replace('url(#fd)', f'url(#fd-{name})')
+    themes = {'': f'<style>.f{{fill:{color[0]}}}.p{{fill:{INK[0]}}}@media (prefers-color-scheme:dark){{.f{{fill:{color[1]}}}.p{{fill:{INK[1]}}}}}</style>',
+        '-light': f'<style>.f{{fill:{color[0]}}}.p{{fill:{INK[0]}}}</style>',
+        '-dark': f'<style>.f{{fill:{color[1]}}}.p{{fill:{INK[1]}}}</style>'}
+    bounds = B if name == 'fluid-plus' else B[:n1] + B[-1:]
+    for suffix, st in themes.items():
+        style = st
+        open(out + f'/{name}-wordmark{suffix}.svg', 'w').write(svg(bounds, body(dr), name.replace('-', ' ')))
+# icon of fluid plus: the drop in blue
+open(out + '/fluid-plus-icon.svg', 'w').write(colored(icon, BLUE[2]).replace('aria-label="fluid"', 'aria-label="fluid plus"'))

@@ -7,9 +7,10 @@ Buchstaben sind Pfade – keine Webschrift nötig.
 |---|---|
 | `fluid-wordmark.svg`, `fluid-plus-wordmark.svg` | eigenständig (README, Social): Farben per `prefers-color-scheme` |
 | `…-light.svg`, `…-dark.svg` | Logo der Website hell und dunkel (Website-Einstellungen, folgt dem Umschalter) |
-| `fluid-icon.svg` | Favicon und Marke: Tropfen mit Orange-Verlauf |
+| `fluid-icon.svg`, `fluid-plus-icon.svg` | Favicon und Marke: Tropfen mit Orange- bzw. Blau-Verlauf |
 
-Farben: Orange `#C2410C` (dunkel `#FB923C`), Schrift `#1F1A17` (dunkel `#F7F2EC`).
+Farben: **fluid Orange** `#C2410C` (dunkel `#FB923C`), **fluid plus Blau** `#1D5FD0` (dunkel `#7CB0FF`, das Blau von
+NativeCSS), Schrift „plus“ `#1F1A17` (dunkel `#F7F2EC`). Gleiche Form, eigene Farbe – eine Familie.
 
 Neu erzeugen (fontTools mit brotli):
 
