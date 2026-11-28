@@ -32,8 +32,10 @@ Aus den Stylesheets von klxm.de und studio.klxm.de übernommen:
 - **Ton:** kurz, selbstbewusst, mit Augenzwinkern; „Sie“.
 - **Hell und dunkel** mit Umschalter, Bewegung abschaltbar (`prefers-reduced-motion`, Knopf „Animation anhalten“).
 
-Umsetzung als **Kit „KLXM“**, das von NativeCSS erbt und in fluid_demo liegt, denn das Branding gehört nicht in
-fluid_plus. Es setzt nur Tokens, Schriften, Logo, Kopf und Fuß. Die Elemente kommen aus NativeCSS.
+**Umsetzung (entschieden 28.11.):** kein eigenes Kit. Das **Kit NativeCSS wird erweitert**, damit alle etwas davon
+haben. Der Auftritt kommt aus der Design-Vorlage **„Sand“** (KLXM-ähnlich, nicht 1:1) mit einer **fließenden Note**:
+Abschnitts-Hintergrund „Fließend“ (treibende Farbfelder), Wellen-Übergänge. Lato und IBM Plex Mono liegen
+selbst gehostet in fluid.
 
 ## Storytelling mit NativeCSS
 
@@ -93,6 +95,11 @@ Englisch.
 Voraussetzung ist der Wechsel von fluid.klxm.de auf NativeCSS. Er geht damit in einem Zug.
 
 ## Entschieden
+
+- **NativeCSS-Erweiterungen (fluid_plus, 28.11.):** Karten „Gestapelt“ und „Querlauf“, Zitat „Aufdecken“, Hintergrund
+  „Fließend“, Vorlage „Sand“. Laufband, Hochzählen, Zeitleiste, Scrollytelling und Morphing gab es schon.
+- **News-Beitrag über NativeCSS** (Wunsch 28.11.): was es ist, warum fluid es nutzt, welche Komponenten.
+- **Neues Video** nach dem Neuauftritt (der Trailer vom 14.10. zeigt altes Design und alten Editor).
 
 - **Kein KLXM-Logo.** Wortmarken „fluid“ und „fluid plus“ (Lato), dazu ein eigenes Favicon für fluid (28.11.).
 - Bildsprache: noch offen.
