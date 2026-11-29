@@ -1,14 +1,12 @@
 # Changelog
 
-## 1.0.0-beta.3 – 2026-11-28
-
-- Nutzt `BlockData::TEXT_EXCLUDED` (die Suche liegt jetzt in fluid_plus).
-
-## 1.0.0-beta.2 – 2026-11-28
-
-- Verlangt fluid_plus: Die Kits mit den Elementen der Demo liegen seit fluid 1.0.0-beta.26 dort.
-
 ## 1.0.0-beta.4 – 2026-11-29
+
+- `fluid-demo:brand --plus`: Bereich „plus“ im Look der Website in Blau mit der Wortmarke „fluid plus“ (eigener Stil je Bereich, fluid `Area`).
+- `fluid-demo:brand --secondary`: übernimmt nur die Zweitfarbe der Vorlage „Oranje“.
+- Wortmarken „fluid“ (orange) und „fluid plus“ (blau) in Schreibschrift mit Tropfen, Vorlage „Oranje“, Favicon als Einstellung.
+- Trailer-Skript und Bildschirm-Rahmen für Screenshots; Befehl `fluid-demo:restructure` für das Menü fluid · plus · REDAXO 6 · News.
+- Doku: AGENTS.md, CLAUDE.md, README korrigiert.
 
 - Besucher probieren die **Seiteneinstellungen** aus: Adresse (auch eigene Adresse und Ebene ausblenden), SEO-Angaben
   und **Kurzlinks** – gemerkt und abgespielt wie die Blöcke, gespeichert wird nichts. Titel und Online-Status bleiben
@@ -17,6 +15,14 @@
   nie andere Besucher.
 - Nach dem Abspielen bleiben API- und Ansichtsadressen des Editors auf der echten Adresse der Seite.
 - Bilder: Regeln aus InlineStyle beim Abspielen übernehmen (eee4379); `{fluid-version}` auf der Website (0e4aa47).
+
+## 1.0.0-beta.3 – 2026-11-28
+
+- Nutzt `BlockData::TEXT_EXCLUDED` (die Suche liegt jetzt in fluid_plus).
+
+## 1.0.0-beta.2 – 2026-11-28
+
+- Verlangt fluid_plus: Die Kits mit den Elementen der Demo liegen seit fluid 1.0.0-beta.26 dort.
 
 ## 1.0.0-beta.1 – 2026-11-18
 
