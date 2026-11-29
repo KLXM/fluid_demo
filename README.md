@@ -7,7 +7,7 @@ ohne Anmeldung, und nichts davon wird gespeichert. Gedacht für Vorführungen, S
 fluid selbst bringt keine Demo mit und öffnet ohne diese Ergänzung keinen Gastzugang. Wer die Demo nicht braucht,
 installiert fluid_demo einfach nicht.
 
-**Voraussetzungen:** REDAXO 6 (`redaxo/core` 6.x), [fluid](https://github.com/KLXM/fluid) 1.x, PHP 8.5.
+**Voraussetzungen:** REDAXO 6 (`redaxo/core` 6.x), [fluid](https://github.com/KLXM/fluid) und [fluid_plus](https://github.com/KLXM/fluid_plus) 1.x, PHP 8.5.
 
 > REDAXO 6 und fluid sind noch in Entwicklung. Es kann sich noch einiges ändern.
 
@@ -73,7 +73,7 @@ Wer im Backend angemeldet ist, sieht keinen Demo-Knopf und arbeitet ganz normal.
   gleich heißen. MariaDB und MySQL 8 heben dabei den Zähler der Tabelle an, und das Zurückrollen nimmt das nicht zurück.
   Deshalb setzt die Demo den Zähler danach zurück (`ALTER TABLE … AUTO_INCREMENT = 1`). Der Datenbank-Benutzer braucht
   dafür das Recht ALTER.
-- **Begrenzung je IP:** 30 Aufgaben und 10 Starts je Stunde, 120 Demo-Anfragen je 5 Minuten.
+- **Begrenzung je IP:** 30 Aufgaben und 10 Starts je Stunde, 240 Demo-Anfragen je 5 Minuten.
 
 Ein automatisierter Browser, der JavaScript ausführt, kann die Prüfung bestehen. Er bekommt dann nur, was jeder
 Besucher sieht, und die Begrenzungen bremsen ihn.
