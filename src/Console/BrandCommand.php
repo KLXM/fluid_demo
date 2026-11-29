@@ -5,6 +5,7 @@ namespace Klxm\FluidDemo\Console;
 use Klxm\Fluid\FluidAddon;
 use Klxm\Fluid\Kit;
 use Klxm\Fluid\Settings;
+use Redaxo\Core\Content\Category;
 use Redaxo\Core\Console\AbstractCommand;
 use Redaxo\Core\Filesystem\Path;
 use Redaxo\Core\MediaPool\Media;
@@ -30,8 +31,24 @@ final class BrandCommand extends AbstractCommand
 
     public const string WORDMARK_DARK = 'fluid-wordmark-dark.svg';
 
+    /** word mark „fluid plus“ in blue – logo of the section „plus“ */
+    public const string PLUS_WORDMARK = 'fluid-plus-wordmark-light.svg';
+
+    public const string PLUS_WORDMARK_DARK = 'fluid-plus-wordmark-dark.svg';
+
+    /** section „plus“: the website's look, orange tones in the blue of the word mark „fluid plus“ */
+    public const array PLUS_BLUE = [
+        'accent' => '#1D5FD0', 'accent@dark' => '#7CB0FF',
+        'accent_strong' => '#1E40AF', 'accent_strong@dark' => '#BFDBFE',
+        'on_accent' => '#FFFFFF', 'on_accent@dark' => '#0B1630',
+        'highlight' => '#DBEAFE', 'highlight@dark' => '#172554',
+        'secondary' => '#3B82F6', 'secondary@dark' => '#93C5FD',
+        'on_secondary' => '#0B1630', 'on_secondary@dark' => '#0B1630',
+    ];
+
     public function __invoke(SymfonyStyle $io, #[Option(description: 'Keep the current design values (only favicon and word mark)')] bool $keepDesign = false,
-        #[Option(description: 'Take only the secondary colour of „Oranje“ (light and dark), keep all other design values')] bool $secondary = false): int
+        #[Option(description: 'Take only the secondary colour of „Oranje“ (light and dark), keep all other design values')] bool $secondary = false,
+        #[Option(description: 'Section „plus“ (main category): the website\'s look in blue with the word mark „fluid plus“')] bool $plus = false): int
     {
         if (null === Kit::get('native')) {
             $io->error('Kit NativeCSS missing (fluid_plus).');
@@ -39,7 +56,8 @@ final class BrandCommand extends AbstractCommand
             return self::FAILURE;
         }
         // icon and word marks into the media pool; existing ones get the current file of this package
-        foreach ([self::ICON => 'fluid', self::WORDMARK => 'fluid (Wortmarke)', self::WORDMARK_DARK => 'fluid (Wortmarke, dunkel)'] as $file => $title) {
+        foreach ([self::ICON => 'fluid', self::WORDMARK => 'fluid (Wortmarke)', self::WORDMARK_DARK => 'fluid (Wortmarke, dunkel)',
+            self::PLUS_WORDMARK => 'fluid plus (Wortmarke)', self::PLUS_WORDMARK_DARK => 'fluid plus (Wortmarke, dunkel)'] as $file => $title) {
             $source = dirname(__DIR__, 2) . '/assets/brand/' . $file;
             if (null !== Media::get($file)) {
                 copy($source, Path::media($file));
@@ -50,6 +68,9 @@ final class BrandCommand extends AbstractCommand
             MediaHandler::add(['category_id' => null, 'title' => $title, 'file' => new File($tmp)], subindexing: false);
             @unlink($tmp);
             $io->note($file . ' added to the media pool.');
+        }
+        if ($plus) {
+            return $this->plus($io);
         }
         $addon = FluidAddon::instance();
         $site = (array) $addon->getConfig(Settings::CONFIG, []);
@@ -68,6 +89,28 @@ final class BrandCommand extends AbstractCommand
             $native->design()->save($preset);
         }
         $io->success('Kit NativeCSS' . ($keepDesign ? '' : ' with „Oranje“') . ', word mark „fluid“ as logo, favicon ' . self::ICON . '.');
+
+        return self::SUCCESS;
+    }
+
+    /** Section „plus“: own style (website values, blue instead of orange) and word mark, for the main category „plus“ */
+    private function plus(SymfonyStyle $io): int
+    {
+        $cat = null;
+        foreach (Category::getRootCategories() as $c) {
+            if ('plus' === mb_strtolower(trim($c->name))) {
+                $cat = $c;
+                break;
+            }
+        }
+        if (null === $cat) {
+            $io->error('Main category „plus“ not found.');
+
+            return self::FAILURE;
+        }
+        $design = Kit::get('native')->design();
+        $design->saveArea($cat->id, self::PLUS_BLUE + $design->siteValues(), true, self::PLUS_WORDMARK, self::PLUS_WORDMARK_DARK);
+        $io->success('Section „plus“ (' . $cat->id . '): website look in blue, word mark „fluid plus“.');
 
         return self::SUCCESS;
     }
