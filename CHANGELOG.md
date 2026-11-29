@@ -8,7 +8,7 @@
 
 - Verlangt fluid_plus: Die Kits mit den Elementen der Demo liegen seit fluid 1.0.0-beta.26 dort.
 
-## Unveröffentlicht
+## 1.0.0-beta.4 – 2026-11-29
 
 - Besucher probieren die **Seiteneinstellungen** aus: Adresse (auch eigene Adresse und Ebene ausblenden), SEO-Angaben
   und **Kurzlinks** – gemerkt und abgespielt wie die Blöcke, gespeichert wird nichts. Titel und Online-Status bleiben
