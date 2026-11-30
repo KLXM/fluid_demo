@@ -8,8 +8,8 @@ use Klxm\Fluid\BlockModule;
 use Klxm\Fluid\Editing;
 use Klxm\Fluid\Kit;
 use Klxm\Fluid\LayoutBlock;
-use Klxm\Routes\Router;
-use Klxm\Routes\Routes;
+use Klxm\Fluid\Address;
+use Yakamara\YRewrite\YRewrite;
 use Klxm\Fluid\BlockData;
 use Klxm\Fluid\Settings;
 use Redaxo\Core\Content\Article;
@@ -22,6 +22,7 @@ use Redaxo\Core\Database\Sql;
 use Redaxo\Core\ExtensionPoint\Extension;
 use Redaxo\Core\ExtensionPoint\ExtensionLevel;
 use Redaxo\Core\ExtensionPoint\ExtensionPoint;
+use Redaxo\Core\Filesystem\Path;
 use Redaxo\Core\Http\Request;
 use Redaxo\Core\Language\Language;
 use Redaxo\Core\Security\BackendLogin;
@@ -58,7 +59,7 @@ use const PREG_OFFSET_CAPTURE;
  *    alles zurück. Gespeichert wird nie etwas. Neue Blöcke bekommen feste IDs (PIN_BASE + n), damit sie bei jedem
  *    Durchlauf gleich heißen.
  *  - Erlaubt sind nur Block-Aktionen, Seiteneinstellungen und Kurzlinks dieser Seite (WRITES, READS); Veröffentlichen
- *    zeigt nur einen Hinweis. Das Routing läuft dabei ohne Cache-Dateien (Routes::volatile), Titel und Online-Status
+ *    zeigt nur einen Hinweis. Das Routing läuft dabei ohne Cache-Dateien (restorePaths), Titel und Online-Status
  *    bleiben unverändert (guard). Alles andere
  *    lehnt fluid für Gäste ohnehin ab (Api: Gäste nur über FLUID_API_ACTION).
  */
@@ -225,7 +226,6 @@ final class Demo
                 $content->sliceRevision = ArticleRevision::LIVE;
                 Sql::factory()->beginTransaction();
                 self::$running = true;
-                Routes::volatile(true);
                 self::prepare($article);
                 self::replay($article, $user, $ops);
                 $finish = static function () use ($article): void {
@@ -237,7 +237,7 @@ final class Demo
                     if ($sql->inTransaction()) {
                         $sql->rollBack();
                     }
-                    Routes::volatile(false);
+                    self::restorePaths();
                     self::resetCounter();
                     ArticleCache::delete($article->id, $article->languageId);
                 };
@@ -300,7 +300,7 @@ final class Demo
     private static function gateUrl(): string
     {
         // mit der Sprache der Seite, damit der Einlass in ihr antwortet (Gate::handle läuft, bevor fluid die Sprache setzt)
-        return Router::base() . '/?' . Gate::LANG . '=' . rawurlencode(self::locale()) . '&' . Gate::PARAM . '=';
+        return Address::base() . '/?' . Gate::LANG . '=' . rawurlencode(self::locale()) . '&' . Gate::PARAM . '=';
     }
 
     /**
@@ -368,7 +368,6 @@ final class Demo
         $sql = Sql::factory();
         $sql->beginTransaction();
         self::$running = true;
-        Routes::volatile(true);
         try {
             self::prepare($article);
             self::replay($article, $user, self::ops());
@@ -378,7 +377,7 @@ final class Demo
         } finally {
             self::$running = false;
             $sql->rollBack();
-            Routes::volatile(false);
+            self::restorePaths();
             self::resetCounter();
             ArticleCache::delete($article->id, $article->languageId);
         }
@@ -558,6 +557,15 @@ final class Demo
             } else {
                 $_GET[Api::PARAM] = $get;
             }
+        }
+    }
+
+    /** yrewrite wrote its path file from the rolled-back transaction: build it again from the real data */
+    private static function restorePaths(): void
+    {
+        $file = Path::addonCache('yrewrite', 'pathlist.json');
+        if (is_file($file) && filemtime($file) >= (int) ($_SERVER['REQUEST_TIME'] ?? 0)) {
+            YRewrite::generatePathFile([]);
         }
     }
 }
