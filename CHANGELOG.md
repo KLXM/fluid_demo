@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.6 – 2026-11-30
+
+- Der Kit-Wechsel der Demo bietet nur Kits derselben Familie an.
+
 ## 1.0.0-beta.5 – 2026-11-30
 
 - Läuft mit yrewrite statt routes (verlangt fluid ≥ 1.0.0-beta.50). Gäste ändern keine Adressen mehr.

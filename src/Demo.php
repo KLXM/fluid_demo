@@ -41,6 +41,7 @@ use function preg_match_all;
 use function str_starts_with;
 use function strlen;
 
+use const ARRAY_FILTER_USE_KEY;
 use const ENT_QUOTES;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
@@ -186,7 +187,9 @@ final class Demo
             $article = $ep->getParam('article');
             $addon = DemoAddon::instance();
             // mehrere Kits: Knopf „Kit: …“ schaltet zum nächsten (Cookie, nur dieser Browser)
-            $kits = Kit::options();
+            // only kits of the same family: one with its own framework and few elements would leave gaps on these pages
+            $root = array_last(Kit::active()->lineage());
+            $kits = array_filter(Kit::options(), static fn (string $key): bool => array_last(Kit::get($key)?->lineage() ?? []) === $root, ARRAY_FILTER_USE_KEY);
             $kit = Kit::active()->key();
             $kitButton = count($kits) > 1 ? [['label' => self::t('kit_button', $kits[$kit] ?? $kit), 'event' => 'fluid-demo:kit']] : [];
             $cfg['notice'] = ['tag' => self::t('notice_tag'), 'text' => (string) Settings::get('demo_text', '') ?: self::t('notice_text'),
