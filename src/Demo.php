@@ -387,13 +387,14 @@ final class Demo
 
     /**
      * Page settings in the demo: title and online status stay as they are – renaming would write navigation caches
-     * (files) outside the transaction. Addresses, SEO fields and shortlinks only touch the database.
+     * (files) outside the transaction, and so would the address (yrewrite). SEO fields and shortlinks only touch the database.
      */
     private static function guard(string $name, Article $article): void
     {
         if ('page_save' === $name) {
             $_POST['name'] = $article->name;
             $_POST['online'] = $article->isOnline() ? '1' : '';
+            unset($_POST['slug']);   // yrewrite writes its path file
         }
     }
 

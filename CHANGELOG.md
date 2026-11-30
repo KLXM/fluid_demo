@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.5 – 2026-11-30
+
+- Läuft mit yrewrite statt routes (verlangt fluid ≥ 1.0.0-beta.50). Gäste ändern keine Adressen mehr.
+
 ## 1.0.0-beta.4 – 2026-11-29
 
 - `fluid-demo:brand --plus`: Bereich „plus“ im Look der Website in Blau mit der Wortmarke „fluid plus“ (eigener Stil je Bereich, fluid `Area`).
