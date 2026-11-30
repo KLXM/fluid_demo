@@ -61,8 +61,8 @@ Wer im Backend angemeldet ist, sieht keinen Demo-Knopf und arbeitet ganz normal.
   Der Demo-Benutzer hat nie Admin-Rechte.
   - Titel und Online-Status bleiben unverändert – Umbenennen schriebe Navigations-Caches als Dateien, außerhalb der
     Transaktion.
-  - Das Routing läuft dabei ohne Cache-Dateien (`Routes::volatile()`), neue Adressen und Kurzlinks gibt es nur in der
-    Demo-Ansicht. Der Editor bleibt auf der echten Adresse der Seite.
+  - Die Adressen von yrewrite werden danach aus den echten Daten neu aufgebaut. Der Editor bleibt auf der echten Adresse
+    der Seite.
 - **Einlass nur per Knopf mit Bot-Prüfung**, ohne Dienste Dritter und ohne Cookies Dritter:
   - Der Browser löst eine Rechenaufgabe (SHA-256 mit führenden Null-Bits). Die Aufgabe ist signiert und gilt fünf
     Minuten und nur einmal.
