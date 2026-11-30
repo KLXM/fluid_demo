@@ -1,6 +1,6 @@
 {
     "name": "klxm/fluid_demo",
-    "description": "Ergänzung für das REDAXO-6-AddOn fluid: Demo-Modus – Besucher bearbeiten die Website zum Ausprobieren – nach Klick auf „Demo starten“ und Bot-Prüfung, gespeichert wird nichts",
+    "description": "Demo mode for the REDAXO 6 addon fluid: visitors try out editing the website after clicking “Start demo” and a bot check – nothing is saved",
     "homepage": "https://github.com/KLXM/fluid_demo",
     "type": "redaxo-addon",
     "license": "MIT",
