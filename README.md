@@ -89,6 +89,8 @@ Das AddOn nutzt den Gastzugang von fluid (`FLUID_GUEST_USER`, `FLUID_API_ACTION`
 | `src/Gate.php` | Knopf-Einlass: Aufgabe, Prüfung, Cookie, Begrenzung je IP (`?fluid_demo_gate=challenge\|start\|end`) |
 | `assets/demo-start.js` | Knopf und Dialog „Demo starten“, Lösung der Aufgabe im Browser |
 | `assets/demo.js` | im Editor: Aktionen merken und mitschicken, Seite mit Änderungen laden, Zurücksetzen, Beenden |
+| `src/Places/` | Demo für maps: Tabelle „Orte (Beispiel)“ (`rex_yf_place`, mit YForm), Datenquellen `fluid_demo_places`/`_en`, Profil `fluid_demo.places`, Beispiel-PDF „Anfahrt“ (Endpunkt `fluid_demo_pdf`, mit klxm/pdf) |
+| `src/Console/PlacesCommand.php` | `fluid-demo:places` – Beispielorte in die Tabelle schreiben (`--reset`) |
 
 Eigene Listener auf `ART_CONTENT_UPDATED` usw. laufen in der Demo mit. Wer Dateien schreibt oder externe Dienste
 aufruft, prüft `\Klxm\Fluid\Editing::isGuest()` und tut dann nichts.

@@ -19,6 +19,9 @@ der öffentlichen fluid-Website. Composer: `klxm/fluid_demo`, verlangt PHP ^8.5,
   - `Console/BrandCommand` – `fluid-demo:brand` (Kit NativeCSS mit Vorlage „Oranje“, Wortmarke, Favicon;
     `--keep-design`, `--secondary`, `--plus` für den Bereich „plus“ in Blau).
   - `Console/RestructureCommand` – `fluid-demo:restructure` (Menü der fluid-Website umordnen, idempotent).
+  - `Places/` – Demo für maps: Tabelle „Orte (Beispiel)“ (`rex_yf_place`, YForm optional), Datenquellen
+    `fluid_demo_places`/`_en`, Profil `fluid_demo.places`, PDF „Anfahrt“ (`fluid_demo_pdf`, klxm/pdf optional);
+    `Console/PlacesCommand` – `fluid-demo:places` (Beispielorte schreiben).
 - `assets/demo-start.js` (Knopf und Dialog, Lösung der Aufgabe), `assets/demo.js` (Demo-Leiste im Editor:
   Aktionen merken und mitschicken, Zurücksetzen, Beenden, Kit wechseln), `assets/brand/` (Wortmarken, Icons, OFL-Lizenzen).
 - `tools/` – `wordmark.py` (Wortmarken erzeugen), `video/trailer.mjs` (Trailer per Playwright und ffmpeg; nur

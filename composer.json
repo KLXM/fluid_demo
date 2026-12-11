@@ -33,6 +33,10 @@
         "klxm/fluid": "^1.0@dev",
         "klxm/fluid_plus": "^1.0@dev"
     },
+    "suggest": {
+        "klxm/pdf": "Sample PDF \"Directions\" with server-rendered maps on the maps demo page",
+        "yakamara/yform": "Demo table \"Orte (Beispiel)\" with places for the maps demo"
+    },
     "autoload": {
         "psr-4": {
             "Klxm\\FluidDemo\\": "src/"
