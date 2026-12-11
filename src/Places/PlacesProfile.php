@@ -13,7 +13,7 @@ if (!interface_exists(MapsProfile::class)) {
 
 /**
  * Map profile of the demo: all places of „Orte (Beispiel)“ with groups, search, category filter, „near me“, list,
- * legend and PNG export – texts in the language of the page.
+ * and PNG export – texts in the language of the page.
  */
 #[AsMapsProfile(Places::PROFILE, label: 'translate:fluid_demo_places_profile', description: 'translate:fluid_demo_places_profile_description')]
 final class PlacesProfile implements MapsProfile
@@ -33,7 +33,6 @@ final class PlacesProfile implements MapsProfile
             ->export(true, Places::t('export_filename'))
             ->fullscreen()
             ->height('520px')
-            ->attr('legend', true)
             ->attr('categories', $categories);
     }
 }
