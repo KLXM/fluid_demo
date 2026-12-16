@@ -1,9 +1,9 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.0.0-beta.7 – 2026-12-16
 
 - Beispieltabelle **„Orte (Beispiel)“** (`rex_yf_place`, nur mit YForm und maps): 26 Orte in Köln – Sehenswürdigkeiten, Museen, Parks, Bahnhöfe und erfundene Cafés – mit Kategorie, Adresse, Ort, Kurzbeschreibung (deutsch und englisch) und Link. Befüllen mit `bin/console fluid-demo:places` (`--reset` schreibt sie neu).
-- Datenquellen für maps `fluid_demo_places` und `fluid_demo_places_en` (englische Texte) und Kartenprofil `fluid_demo.places`: Gruppen, Suche, Filter je Kategorie, „In meiner Nähe“, Liste, Legende und Export als PNG – Texte in der Sprache der Seite.
+- Datenquellen für maps `fluid_demo_places` und `fluid_demo_places_en` (englische Texte) und Kartenprofil `fluid_demo.places`: Gruppen, Suche, Filter je Kategorie, „In meiner Nähe“, Liste und Export als PNG – Texte in der Sprache der Seite.
 - Beispiel-PDF „Anfahrt“ (Endpunkt `fluid_demo_pdf`, `&lang=de|en`): Straßenkarte am Kölner Dom und die fünf nächsten Orte mit zweiter Karte, gezeichnet von maps als SVG, gesetzt mit klxm/pdf. Das PDF liegt einen Tag im Cache des AddOns. Nur mit klxm/pdf (`suggest`), sonst 404 und kein Link auf der Demo-Seite.
 
 ## 1.0.0-beta.6 – 2026-11-30
