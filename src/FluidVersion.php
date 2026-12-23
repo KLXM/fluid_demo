@@ -17,6 +17,7 @@ use function str_contains;
 use function str_replace;
 
 use const FILE_IGNORE_NEW_LINES;
+use Redaxo\Core\Http\ExtensionPoint\ResponseOutputFilter;
 
 /**
  * Release of fluid for the demo content: `{fluid-version}` in the output becomes e.g. `1.0.0-beta.12`.
@@ -35,7 +36,7 @@ final class FluidVersion
         if (!Core::isFrontend()) {
             return;
         }
-        Extension::register('OUTPUT_FILTER', static function (ExtensionPoint $ep): string {
+        Extension::register(ResponseOutputFilter::class, static function (ExtensionPoint $ep): string {
             $html = (string) $ep->subject;
             if (!str_contains($html, self::TOKEN) || Editing::requested()) {
                 return $html;

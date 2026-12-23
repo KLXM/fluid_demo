@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.8 – unveröffentlicht
+
+- An den REDAXO-Core angepasst (#6906, typisierte Extension Points für Start, Ausgabe und Sitzung): Demo-Modus und Versionshinweis hängen an `AddonsBooted` und `ResponseOutputFilter`. **Verlangt** REDAXO-Core 6.x ab #6906.
+
 ## 1.0.0-beta.7 – 2026-12-16
 
 - Beispieltabelle **„Orte (Beispiel)“** (`rex_yf_place`, nur mit YForm und maps): 26 Orte in Köln – Sehenswürdigkeiten, Museen, Parks, Bahnhöfe und erfundene Cafés – mit Kategorie, Adresse, Ort, Kurzbeschreibung (deutsch und englisch) und Link. Befüllen mit `bin/console fluid-demo:places` (`--reset` schreibt sie neu).

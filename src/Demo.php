@@ -9,6 +9,8 @@ use Klxm\Fluid\Editing;
 use Klxm\Fluid\Kit;
 use Klxm\Fluid\LayoutBlock;
 use Klxm\Fluid\Address;
+use Redaxo\Core\Addon\ExtensionPoint\AddonsBooted;
+use Redaxo\Core\Http\ExtensionPoint\ResponseOutputFilter;
 use Yakamara\YRewrite\YRewrite;
 use Klxm\Fluid\BlockData;
 use Klxm\Fluid\Settings;
@@ -141,7 +143,7 @@ final class Demo
 
         // Einlass (?fluid_demo_gate=challenge|start|end) – nach allen AddOns
         if ('' !== ($step = Request::get(Gate::PARAM, 'string', ''))) {
-            Extension::register('PACKAGES_INCLUDED', static fn () => Gate::handle($step));
+            Extension::register(AddonsBooted::class, static fn () => Gate::handle($step));
 
             return;
         }
@@ -244,7 +246,7 @@ final class Demo
                     self::resetCounter();
                     ArticleCache::delete($article->id, $article->languageId);
                 };
-                Extension::register('OUTPUT_FILTER', static function (ExtensionPoint $ep) use ($finish): string {
+                Extension::register(ResponseOutputFilter::class, static function (ExtensionPoint $ep) use ($finish): string {
                     $finish();
 
                     return (string) $ep->subject;
@@ -254,7 +256,7 @@ final class Demo
         }
 
         // Hinweis „Demo-Website“ ganz oben auf jeder Seite (für alle, unabhängig davon, ob die Demo gestartet ist)
-        Extension::register('OUTPUT_FILTER', static function (ExtensionPoint $ep): string {
+        Extension::register(ResponseOutputFilter::class, static function (ExtensionPoint $ep): string {
             $html = (string) $ep->subject;
             if (!Settings::get('demo_banner', false) || !preg_match('~<body\b[^>]*>~i', $html, $m, PREG_OFFSET_CAPTURE)) {
                 return $html;
@@ -265,7 +267,7 @@ final class Demo
         }, ExtensionLevel::Late);
 
         // Knopf „Demo starten“ für Besucher (Demo an, noch nicht gestartet, niemand angemeldet)
-        Extension::register('OUTPUT_FILTER', static function (ExtensionPoint $ep): string {
+        Extension::register(ResponseOutputFilter::class, static function (ExtensionPoint $ep): string {
             $html = (string) $ep->subject;
             if (!self::enabled() || Gate::valid() || null !== BackendLogin::createUser() || !str_contains($html, '</body>')) {
                 return $html;
