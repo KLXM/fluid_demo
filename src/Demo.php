@@ -68,6 +68,17 @@ use const PREG_OFFSET_CAPTURE;
  */
 final class Demo
 {
+    /** German kit texts (source „Sie“) => „du“ form, see FLUID_SITE_TRANSLATIONS */
+    private const array DU_TEXTS = [
+        'Wie lesen Sie am besten?' => 'Wie liest du am besten?',
+        'Wählen Sie, was Ihnen hilft. Sie können alles jederzeit ändern.' => 'Wähl, was dir hilft. Du kannst alles jederzeit ändern.',
+        'Ihr Gerät wünscht reduzierte Bewegung – „Voll“ hebt das nur für diese Website auf.' => 'Dein Gerät wünscht reduzierte Bewegung – „Voll“ hebt das nur für diese Website auf.',
+        'Alle Einstellungen zurückgesetzt, es gelten die Einstellungen Ihres Geräts.' => 'Alle Einstellungen zurückgesetzt, es gelten die Einstellungen deines Geräts.',
+        'Folgen Sie uns' => 'Folge uns',
+        'Wonach suchen Sie?' => 'Wonach suchst du?',
+        'Beim Abspielen lädt {provider} ({company}) das Video. Dabei werden Daten wie Ihre IP-Adresse an {provider} übertragen.' => 'Beim Abspielen lädt {provider} ({company}) das Video. Dabei werden Daten wie deine IP-Adresse an {provider} übertragen.',
+    ];
+
     public const string POST = 'fluid_demo';
     /** Aktionen, die der Browser sich merkt und bei jeder Anfrage wiederholen lässt */
     public const array WRITES = ['save', 'add', 'move', 'reorder', 'col_move', 'paste', 'duplicate', 'status', 'delete',
@@ -164,6 +175,13 @@ final class Demo
             $kit = (string) ($_COOKIE[self::KIT_COOKIE] ?? '');
 
             return self::active() && preg_match('~^[a-z][a-z0-9-]{1,30}$~', $kit) ? $kit : (string) $ep->subject;
+        });
+
+        // The demo addresses visitors with „du“: German texts of the kit in the informal form
+        Extension::register('FLUID_SITE_TRANSLATIONS', static function (ExtensionPoint $ep): array {
+            $table = (array) $ep->subject;
+
+            return 'de' === $ep->getParam('code') ? self::DU_TEXTS + $table : $table;
         });
 
         // Aktionen des Editors für Gäste übernehmen
