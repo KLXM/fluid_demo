@@ -1,8 +1,8 @@
 # AGENTS.md – Regeln für Beiträge (Menschen und KI)
 
 **klxm/fluid_demo** ist eine Ergänzung für fluid: Demo-Modus, in dem Besucher die Website ohne Anmeldung bearbeiten
-und nichts gespeichert wird (Knopf „Demo starten“, Bot-Prüfung, Demo-Leiste). Dazu Konsolenbefehle für den Auftritt
-der öffentlichen fluid-Website. Composer: `klxm/fluid_demo`, verlangt PHP ^8.5, `redaxo/core` ^6, `klxm/fluid` und
+und nichts gespeichert wird (Knopf „Demo starten“, Bot-Prüfung, Demo-Leiste). Die Inhalte, Werkzeuge und der
+Auftritt der fluid-Website liegen im Repo KLXM/fluid_website. Composer: `klxm/fluid_demo`, verlangt PHP ^8.5, `redaxo/core` ^6, `klxm/fluid` und
 `klxm/fluid_plus` (Kits und Elemente der Demo). fluid selbst bringt keine Demo und keinen Gastzugang mit.
 
 ## Aufbau
@@ -15,18 +15,9 @@ der öffentlichen fluid-Website. Composer: `klxm/fluid_demo`, verlangt PHP ^8.5,
     erlaubte Aktionen `WRITES`/`READS`.
   - `Gate` – Einlass: signierte Rechenaufgabe, Honigtopf, Mindestzeit, Demo-Cookie, Begrenzung je IP
     (`?fluid_demo_gate=challenge|start|end`).
-  - `FluidVersion` – Platzhalter `{fluid-version}` in der Ausgabe.
-  - `Console/BrandCommand` – `fluid-demo:brand` (Kit NativeCSS mit Vorlage „Oranje“, Wortmarke, Favicon;
-    `--keep-design`, `--secondary`, `--plus` für den Bereich „plus“ in Blau).
-  - `Console/RestructureCommand` – `fluid-demo:restructure` (Menü der fluid-Website umordnen, idempotent).
-  - `Places/` – Demo für maps: Tabelle „Orte (Beispiel)“ (`rex_yf_place`, YForm optional), Datenquellen
-    `fluid_demo_places`/`_en`, Profil `fluid_demo.places`, PDF „Anfahrt“ (`fluid_demo_pdf`, klxm/pdf optional);
-    `Console/PlacesCommand` – `fluid-demo:places` (Beispielorte schreiben).
 - `assets/demo-start.js` (Knopf und Dialog, Lösung der Aufgabe), `assets/demo.js` (Demo-Leiste im Editor:
-  Aktionen merken und mitschicken, Zurücksetzen, Beenden, Kit wechseln), `assets/brand/` (Wortmarken, Icons, OFL-Lizenzen).
-- `tools/` – `wordmark.py` (Wortmarken erzeugen), `video/trailer.mjs` (Trailer per Playwright und ffmpeg; nur
-  gegen eine lokale Testinstallation), `shot-frame.html`. `tools/video/out/` und `.work/` sind nicht im Repo.
-- `lang/`, `docs/website-konzept.md` (Konzept der fluid-Website, Entwurf).
+  Aktionen merken und mitschicken, Zurücksetzen, Beenden, Kit wechseln).
+- `lang/`.
 
 ## Regeln
 
@@ -46,8 +37,7 @@ der öffentlichen fluid-Website. Composer: `klxm/fluid_demo`, verlangt PHP ^8.5,
 - Paketnamen nie umbenennen, veröffentlichte Tags nie verschieben; neue Version `1.0.0-beta.N`, Release auf GitHub
   mit Text aus `CHANGELOG.md`.
 - GitHub-Beschreibung beginnt mit „REDAXO 6 AddOn :: “.
-- Keine Geheimnisse, Zugangsdaten oder Kundendaten in Code, Skripten, Beispielen und Commits. Zugangsdaten für
-  Skripte wie den Trailer nur über Umgebungsvariablen (`SITE`, `LOGIN_USER`, `LOGIN_PASS`).
+- Keine Geheimnisse, Zugangsdaten oder Kundendaten in Code, Beispielen und Commits.
 
 ## Prüfen vor dem Commit
 
@@ -55,5 +45,4 @@ der öffentlichen fluid-Website. Composer: `klxm/fluid_demo`, verlangt PHP ^8.5,
 - Es gibt keine automatischen Tests. In einer lokalen Installation mit fluid und fluid plus prüfen: Demo einschalten,
   als Besucher (ohne Backend-Anmeldung) „Demo starten“, Blöcke ändern, speichern, neu laden, „Zurücksetzen“,
   „Demo beenden“ – danach darf sich in der Datenbank nichts geändert haben.
-- Konsolenbefehle nur gegen eine lokale Testinstallation ausprobieren (`bin/console fluid-demo:brand --help`).
 - Eintrag in `CHANGELOG.md`, README nachziehen (Sicherheit, Begrenzungen, gesperrte Funktionen).

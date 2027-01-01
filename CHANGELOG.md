@@ -2,7 +2,7 @@
 
 ## Unveröffentlicht
 
-- Neues Beispiel-Element **„Ausgewählte Orte“**: Orte der Demo-Tabelle von Hand wählen und per Ziehen sortieren, als Karten ausgegeben – zeigt eine eigene Quelle für [klxm/data_picker](https://github.com/KLXM/data_picker) (nur mit data_picker und YForm).
+- fluid_demo enthält nur noch die Besucher-Demo (Demo starten, Einlass, Demo-Leiste). Alles, was nur die fluid-Website braucht – Orte-Tabelle und Karten-Beispiel, PDF „Anfahrt“, Element „Ausgewählte Orte“, `{fluid-version}`, Wortmarken, Trailer und die Befehle `fluid-demo:brand`, `fluid-demo:places`, `fluid-demo:restructure` –, liegt jetzt im Repo [KLXM/fluid_website](https://github.com/KLXM/fluid_website) (Befehle dort `fluid-website:…`, Schlüssel `fluid_website_…`).
 
 ## 1.0.0-beta.10 – 2027-01-01
 

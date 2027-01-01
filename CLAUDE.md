@@ -9,9 +9,6 @@
   Abschnitt „Gastzugang (für AddOns)“). Ändert fluid dort etwas, hier nachziehen.
 - Frontend: `assets/demo-start.js` (vor dem Start), `assets/demo.js` (im Editor); ohne Build-Schritt, direkt bearbeiten.
 - Lokale Testinstallation: ein REDAXO 6 mit fluid, fluid plus und fluid_demo (per Composer-Pfad-Repository), Inhalte
-  mit `bin/console fluid:demo --set=redaxo6` (fluid; nur Testinstallationen), Auftritt mit
-  `bin/console fluid-demo:brand`. Im Backend einen Benutzer ohne Admin-Rechte anlegen und im Reiter „Demo“ der
+  z. B. mit `bin/console fluid:demo --set=starter` (klxm/fluid_starter). Im Backend einen Benutzer ohne Admin-Rechte anlegen und im Reiter „Demo“ der
   Website-Einstellungen wählen; die Demo im privaten Fenster testen (angemeldete Nutzer sehen keinen Demo-Knopf).
-- Trailer: `SITE=… LOGIN_USER=… LOGIN_PASS=… node tools/video/trailer.mjs` (braucht Playwright und ffmpeg, Ergebnis
-  in `tools/video/out/`, nicht im Repo).
 - Beim Ändern immer fragen: Schreibt die Aktion etwas außerhalb der Transaktion? Dann für Gäste sperren.
