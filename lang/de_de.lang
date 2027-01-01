@@ -78,3 +78,10 @@ fluid_demo_pdf_col_distance = Luftlinie
 fluid_demo_pdf_note = Beispieldaten der Tabelle „Orte (Beispiel)“ – die Cafés sind erfunden. Kartendaten © OpenStreetMap-Mitwirkende, OpenFreeMap, OpenMapTiles.
 fluid_demo_pdf_page = Seite {PAGE_NUM} von {PAGE_COUNT}
 fluid_demo_pdf_filename = anfahrt-koelner-dom
+
+fluid_demo_picks_block = Ausgewählte Orte
+fluid_demo_picks_help = Orte aus der Demo-Tabelle von Hand wählen und sortieren – Beispiel für klxm/data_picker.
+fluid_demo_picks_places = Orte
+fluid_demo_picks_places_note = Suchen, auswählen und per Ziehen sortieren – höchstens 12.
+fluid_demo_picks_empty = Noch keine Orte gewählt – in der Seitenleiste „Auswählen …“ öffnet die Suche.
+fluid_demo_picks_source = Orte (Beispiel)

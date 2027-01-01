@@ -78,3 +78,10 @@ fluid_demo_pdf_col_distance = Distance
 fluid_demo_pdf_note = Sample data of the table “Orte (Beispiel)” – the cafés are fictional. Map data © OpenStreetMap contributors, OpenFreeMap, OpenMapTiles.
 fluid_demo_pdf_page = Page {PAGE_NUM} of {PAGE_COUNT}
 fluid_demo_pdf_filename = directions-cologne-cathedral
+
+fluid_demo_picks_block = Chosen places
+fluid_demo_picks_help = Choose and sort places of the demo table by hand – example for klxm/data_picker.
+fluid_demo_picks_places = Places
+fluid_demo_picks_places_note = Search, choose and sort by dragging – at most 12.
+fluid_demo_picks_empty = No places chosen yet – “Choose …” in the sidebar opens the search.
+fluid_demo_picks_source = Places (example)

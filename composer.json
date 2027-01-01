@@ -38,6 +38,7 @@
         "klxm/routes": "<1.0.0-beta.18"
     },
     "suggest": {
+        "klxm/data_picker": "Demo element \"Ausgewählte Orte\": places chosen and sorted by hand",
         "klxm/pdf": "Sample PDF \"Directions\" with server-rendered maps on the maps demo page",
         "yakamara/yform": "Demo table \"Orte (Beispiel)\" with places for the maps demo"
     },

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Neues Beispiel-Element **„Ausgewählte Orte“**: Orte der Demo-Tabelle von Hand wählen und per Ziehen sortieren, als Karten ausgegeben – zeigt eine eigene Quelle für [klxm/data_picker](https://github.com/KLXM/data_picker) (nur mit data_picker und YForm).
+
 ## 1.0.0-beta.10 – 2027-01-01
 
 - `fluid-demo:brand`: Favicon und App-Icon der Hauptwebsite jetzt über [klxm/webapp](https://github.com/KLXM/webapp) statt routes. **Verlangt** fluid plus ≥ 1.0.0-beta.51 und routes ≥ 1.0.0-beta.18.
