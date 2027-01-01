@@ -34,7 +34,8 @@
         "klxm/fluid_plus": "^1.0@dev"
     },
     "conflict": {
-        "klxm/routes": "<1.0.0-beta.17"
+        "klxm/fluid_plus": "<1.0.0-beta.51",
+        "klxm/routes": "<1.0.0-beta.18"
     },
     "suggest": {
         "klxm/pdf": "Sample PDF \"Directions\" with server-rendered maps on the maps demo page",

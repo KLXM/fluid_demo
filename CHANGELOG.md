@@ -1,8 +1,8 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.0.0-beta.10 – 2027-01-01
 
-- `fluid-demo:brand`: Favicon und App-Icon der Hauptwebsite jetzt über [klxm/webapp](https://github.com/KLXM/webapp) statt routes.
+- `fluid-demo:brand`: Favicon und App-Icon der Hauptwebsite jetzt über [klxm/webapp](https://github.com/KLXM/webapp) statt routes. **Verlangt** fluid plus ≥ 1.0.0-beta.51 und routes ≥ 1.0.0-beta.18.
 
 ## 1.0.0-beta.9 – 2027-01-01
 
