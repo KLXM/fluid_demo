@@ -6,6 +6,9 @@
       <stop offset="1" stop-color="#C2410C"/>
     </linearGradient>
   </defs>
-  <path d="M32 3.5C32 3.5 11 26.5 11 40.5a21 21 0 0 0 42 0C53 26.5 32 3.5 32 3.5Z" fill="url(#f)"/>
-  <path d="M21.5 41.5a10.5 10.5 0 0 0 10.5 10.5" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity=".9"/>
+  <!-- leaning like the drop of the word mark -->
+  <g transform="translate(32 32.5) skewX(-12) translate(-32 -32.5)">
+    <path d="M32 3.5C32 3.5 11 26.5 11 40.5a21 21 0 0 0 42 0C53 26.5 32 3.5 32 3.5Z" fill="url(#f)"/>
+    <path d="M21.5 41.5a10.5 10.5 0 0 0 10.5 10.5" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity=".9"/>
+  </g>
 </svg>

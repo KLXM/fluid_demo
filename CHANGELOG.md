@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- `fluid-demo:brand`: Der Tropfen aus der Wortmarke wird Favicon und App-Icon der Hauptwebsite (klxm/routes, installierbar mit Offline-Modus, theme-color Orange); dafür `fluid-icon-512.png` (PNG mit Farbverlauf) und das SVG als SVG-Favicon. Der Tropfen in `fluid-icon.svg` und `fluid-plus-icon.svg` ist jetzt geneigt wie in der Wortmarke.
+
 ## 1.0.0-beta.8 – 2026-12-23
 
 - An den REDAXO-Core angepasst (#6906, typisierte Extension Points für Start, Ausgabe und Sitzung): Demo-Modus und Versionshinweis hängen an `AddonsBooted` und `ResponseOutputFilter`. **Verlangt** REDAXO-Core 6.x ab #6906.

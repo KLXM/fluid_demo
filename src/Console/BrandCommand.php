@@ -5,6 +5,8 @@ namespace Klxm\FluidDemo\Console;
 use Klxm\Fluid\FluidAddon;
 use Klxm\Fluid\Kit;
 use Klxm\Fluid\Settings;
+use Klxm\Routes\Settings as RoutesSettings;
+use Klxm\Routes\Website;
 use Redaxo\Core\Content\Category;
 use Redaxo\Core\Console\AbstractCommand;
 use Redaxo\Core\Filesystem\Path;
@@ -14,17 +16,22 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\HttpFoundation\File\File;
+use Yakamara\YRewrite\YRewrite;
 
+use function class_exists;
 use function dirname;
 
 /**
  * Look of fluid.klxm.de: kit NativeCSS with preset „Oranje“, word mark „fluid“ in script (like „Native“ in the NativeCSS logo) as
- * logo, the drop icon as favicon. Keeps everything else (content, other settings).
+ * logo, the drop icon as favicon and app icon (klxm/routes). Keeps everything else (content, other settings).
  */
 #[AsCommand(name: 'fluid-demo:brand', description: 'Look of fluid.klxm.de: NativeCSS with preset „Oranje“, word mark „fluid“ and favicon')]
 final class BrandCommand extends AbstractCommand
 {
     public const string ICON = 'fluid-icon.svg';
+
+    /** the drop as PNG (512 px, rendered in a browser: Imagick draws its gradient black) – source of the app icons */
+    public const string ICON_PNG = 'fluid-icon-512.png';
 
     /** word mark „fluid“ (Dancing Script as paths), light and dark – logo of the website */
     public const string WORDMARK = 'fluid-wordmark-light.svg';
@@ -56,7 +63,7 @@ final class BrandCommand extends AbstractCommand
             return self::FAILURE;
         }
         // icon and word marks into the media pool; existing ones get the current file of this package
-        foreach ([self::ICON => 'fluid', self::WORDMARK => 'fluid (Wortmarke)', self::WORDMARK_DARK => 'fluid (Wortmarke, dunkel)',
+        foreach ([self::ICON => 'fluid', self::ICON_PNG => 'fluid (App-Icon)', self::WORDMARK => 'fluid (Wortmarke)', self::WORDMARK_DARK => 'fluid (Wortmarke, dunkel)',
             self::PLUS_WORDMARK => 'fluid plus (Wortmarke)', self::PLUS_WORDMARK_DARK => 'fluid plus (Wortmarke, dunkel)'] as $file => $title) {
             $source = dirname(__DIR__, 2) . '/assets/brand/' . $file;
             if (null !== Media::get($file)) {
@@ -88,9 +95,39 @@ final class BrandCommand extends AbstractCommand
         if (!$keepDesign) {
             $native->design()->save($preset);
         }
+        $this->appIcon($io);
         $io->success('Kit NativeCSS' . ($keepDesign ? '' : ' with „Oranje“') . ', word mark „fluid“ as logo, favicon ' . self::ICON . '.');
 
         return self::SUCCESS;
+    }
+
+    /** The drop as favicon and app icon of the main website (klxm/routes), installable with offline mode */
+    private function appIcon(SymfonyStyle $io): void
+    {
+        if (!class_exists(RoutesSettings::class)) {
+            return;
+        }
+        YRewrite::init();
+        foreach (Website::domains() as $name => $domain) {
+            if (0 !== $domain->getMountId()) {
+                continue;   // websites of their own in a category (e.g. the Bulma kit) keep their icon
+            }
+            $s = clone RoutesSettings::app((string) $name);
+            $s->active = true;
+            $s->mode = 'image';
+            $s->image = Media::get(self::ICON_PNG);
+            $s->svg = Media::get(self::ICON);
+            $s->shape = 'square';
+            $s->bg = '#ffffff';
+            $s->theme = '#f97316';
+            $s->dark = true;
+            $s->themeDark = '#1c1917';
+            $s->background = '#fff7ed';
+            $s->manifest = true;
+            $s->offline = true;
+            RoutesSettings::saveApp((string) $name, $s);
+            $io->note('App icon (drop) for ' . $name . '.');
+        }
     }
 
     /** Section „plus“: own style (website values, blue instead of orange) and word mark, for the main category „plus“ */
