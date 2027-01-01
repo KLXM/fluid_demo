@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- `fluid-demo:brand`: Favicon und App-Icon der Hauptwebsite jetzt über [klxm/webapp](https://github.com/KLXM/webapp) statt routes.
+
 ## 1.0.0-beta.9 – 2027-01-01
 
 - `fluid-demo:brand`: Der Tropfen aus der Wortmarke wird Favicon und App-Icon der Hauptwebsite (klxm/routes, installierbar mit Offline-Modus, theme-color Orange); dafür `fluid-icon-512.png` (PNG mit Farbverlauf) und das SVG als SVG-Favicon. Der Tropfen in `fluid-icon.svg` und `fluid-plus-icon.svg` ist jetzt geneigt wie in der Wortmarke.

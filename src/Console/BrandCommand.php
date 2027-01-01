@@ -5,8 +5,8 @@ namespace Klxm\FluidDemo\Console;
 use Klxm\Fluid\FluidAddon;
 use Klxm\Fluid\Kit;
 use Klxm\Fluid\Settings;
-use Klxm\Routes\Settings as RoutesSettings;
 use Klxm\Routes\Website;
+use Klxm\WebApp\Settings as WebAppSettings;
 use Redaxo\Core\Content\Category;
 use Redaxo\Core\Console\AbstractCommand;
 use Redaxo\Core\Filesystem\Path;
@@ -24,7 +24,7 @@ use function dirname;
 
 /**
  * Look of fluid.klxm.de: kit NativeCSS with preset „Oranje“, word mark „fluid“ in script (like „Native“ in the NativeCSS logo) as
- * logo, the drop icon as favicon and app icon (klxm/routes). Keeps everything else (content, other settings).
+ * logo, the drop icon as favicon and app icon (klxm/webapp). Keeps everything else (content, other settings).
  */
 #[AsCommand(name: 'fluid-demo:brand', description: 'Look of fluid.klxm.de: NativeCSS with preset „Oranje“, word mark „fluid“ and favicon')]
 final class BrandCommand extends AbstractCommand
@@ -102,10 +102,10 @@ final class BrandCommand extends AbstractCommand
         return self::SUCCESS;
     }
 
-    /** The drop as favicon and app icon of the main website (klxm/routes), installable with offline mode */
+    /** The drop as favicon and app icon of the main website (klxm/webapp), installable with offline mode */
     private function appIcon(SymfonyStyle $io): void
     {
-        if (!class_exists(RoutesSettings::class)) {
+        if (!class_exists(WebAppSettings::class)) {
             return;
         }
         YRewrite::init();
@@ -113,7 +113,7 @@ final class BrandCommand extends AbstractCommand
             if (0 !== $domain->getMountId()) {
                 continue;   // websites of their own in a category (e.g. the Bulma kit) keep their icon
             }
-            $s = clone RoutesSettings::app((string) $name);
+            $s = clone WebAppSettings::app((string) $name);
             $s->active = true;
             $s->mode = 'image';
             $s->image = Media::get(self::ICON_PNG);
@@ -126,12 +126,12 @@ final class BrandCommand extends AbstractCommand
             $s->background = '#fff7ed';
             $s->manifest = true;
             $s->offline = true;
-            RoutesSettings::saveApp((string) $name, $s);
+            WebAppSettings::saveApp((string) $name, $s);
             foreach (Language::getAllIds() as $languageId) {
-                $l = clone RoutesSettings::appLanguage((string) $name, $languageId);
+                $l = clone WebAppSettings::appLanguage((string) $name, $languageId);
                 if ('' === trim($l->name)) {
                     $l->name = 'fluid';
-                    RoutesSettings::saveAppLanguage((string) $name, $languageId, $l);
+                    WebAppSettings::saveAppLanguage((string) $name, $languageId, $l);
                 }
             }
             $io->note('App icon (drop) for ' . $name . '.');
