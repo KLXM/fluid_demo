@@ -33,6 +33,9 @@
         "klxm/fluid": "^1.0@dev",
         "klxm/fluid_plus": "^1.0@dev"
     },
+    "conflict": {
+        "klxm/routes": "<1.0.0-beta.17"
+    },
     "suggest": {
         "klxm/pdf": "Sample PDF \"Directions\" with server-rendered maps on the maps demo page",
         "yakamara/yform": "Demo table \"Orte (Beispiel)\" with places for the maps demo"
