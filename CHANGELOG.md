@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.0.0-beta.11 – 2027-01-01
 
 - fluid_demo enthält nur noch die Besucher-Demo (Demo starten, Einlass, Demo-Leiste). Alles, was nur die fluid-Website braucht – Orte-Tabelle und Karten-Beispiel, PDF „Anfahrt“, Element „Ausgewählte Orte“, `{fluid-version}`, Wortmarken, Trailer und die Befehle `fluid-demo:brand`, `fluid-demo:places`, `fluid-demo:restructure` –, liegt jetzt im Repo [KLXM/fluid_website](https://github.com/KLXM/fluid_website) (Befehle dort `fluid-website:…`, Schlüssel `fluid_website_…`).
 
