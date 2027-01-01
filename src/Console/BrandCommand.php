@@ -10,6 +10,7 @@ use Klxm\Routes\Website;
 use Redaxo\Core\Content\Category;
 use Redaxo\Core\Console\AbstractCommand;
 use Redaxo\Core\Filesystem\Path;
+use Redaxo\Core\Language\Language;
 use Redaxo\Core\MediaPool\Media;
 use Redaxo\Core\MediaPool\MediaHandler;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -126,6 +127,13 @@ final class BrandCommand extends AbstractCommand
             $s->manifest = true;
             $s->offline = true;
             RoutesSettings::saveApp((string) $name, $s);
+            foreach (Language::getAllIds() as $languageId) {
+                $l = clone RoutesSettings::appLanguage((string) $name, $languageId);
+                if ('' === trim($l->name)) {
+                    $l->name = 'fluid';
+                    RoutesSettings::saveAppLanguage((string) $name, $languageId, $l);
+                }
+            }
             $io->note('App icon (drop) for ' . $name . '.');
         }
     }
