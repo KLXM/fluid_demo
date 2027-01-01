@@ -15,7 +15,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 /**
  * Menu of fluid.klxm.de as of 28.11.2026: fluid · plus · REDAXO 6 · News. Moves existing pages (found by their title in the
  * start language) – routes keeps the old addresses as 301 redirects. Idempotent. New pages and texts come from
- * `fluid:demo --set=redaxo6 --page=…` (run that first for „plus“ and „Erweitern“).
+ * `fluid:demo --set=website --page=…` (run that first for „plus“ and „Erweitern“).
  */
 #[AsCommand(name: 'fluid-demo:restructure', description: 'Menu of fluid.klxm.de: fluid · plus · REDAXO 6 · News (moves existing pages)')]
 final class RestructureCommand extends AbstractCommand
